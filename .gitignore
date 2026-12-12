@@ -1,0 +1,25 @@
+
+# Environment configuration
+.env
+.env.local
+
+# Dependencies
+/vendor/
+node_modules/
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE settings
+.vscode/
+.idea/
