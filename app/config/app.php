@@ -1,7 +1,7 @@
 <?php
 
 define('APP_NAME', 'IT Helpdesk System');
-define('BASE_URL', '/it-helpdesk-devops');
+define('BASE_URL', '');
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();

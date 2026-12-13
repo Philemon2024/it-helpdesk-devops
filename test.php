@@ -1,0 +1,3 @@
+<?php
+echo "MY IT HELPDESK HOSTING IS WORKING!";
+?>
