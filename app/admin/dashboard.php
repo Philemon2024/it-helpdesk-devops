@@ -58,12 +58,10 @@ $resolvedTickets = $connection->query(
 
     <div class="card">
         <h3>System Management</h3>
-        <p>Manage users, technicians, categories and support tickets.</p>
-        <a href="#">Manage Users</a>
-        |
+        <p>Assign technicians and manage support tickets.</p>
         <a href="<?= BASE_URL ?>/app/admin/manage_tickets.php">
-    Manage Tickets
-</a>
+            Manage Tickets
+        </a>
     </div>
 </div>
 

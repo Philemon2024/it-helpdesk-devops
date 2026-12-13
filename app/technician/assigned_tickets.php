@@ -113,7 +113,9 @@ $tickets = $statement->fetchAll();
 
                 <p>
                     <strong>Status:</strong>
-                    <?= e(ucfirst(str_replace('_', ' ', $ticket['status']))) ?>
+                    <span class="status-badge status-<?= e(str_replace('_', '_', $ticket['status'])) ?>">
+                        <?= e(ucfirst(str_replace('_', ' ', $ticket['status']))) ?>
+                    </span>
                 </p>
 
                 <p>

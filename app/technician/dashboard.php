@@ -26,7 +26,9 @@ $user = current_user();
         <div class="card">
             <h3>Open Tickets</h3>
             <p>Review unresolved technical problems.</p>
-            <a href="#">View Open Tickets</a>
+            <a href="<?= BASE_URL ?>/app/technician/assigned_tickets.php">
+                View Open Tickets
+            </a>
         </div>
 
         <div class="card">

@@ -98,7 +98,10 @@ $comments = $commentsQuery->fetchAll();
             <?= e(ucfirst($ticket['priority'])) ?></p>
 
         <p><strong>Status:</strong>
-            <?= e(ucfirst(str_replace('_', ' ', $ticket['status']))) ?></p>
+            <span class="status-badge status-<?= e(str_replace('_', '_', $ticket['status'])) ?>">
+                <?= e(ucfirst(str_replace('_', ' ', $ticket['status']))) ?>
+            </span>
+        </p>
 
         <p><strong>Description:</strong></p>
         <p><?= nl2br(e($ticket['description'])) ?></p>
@@ -148,9 +151,20 @@ $comments = $commentsQuery->fetchAll();
     <?php endif; ?>
 
     <p>
-        <a href="<?= BASE_URL ?>/app/employee/my_tickets.php">
-            Back to My Tickets
+        <a href="<?= BASE_URL . dashboard_url() ?>">
+            Back to Dashboard
         </a>
+        <?php if ($user['role'] === 'employee'): ?>
+            <span aria-hidden="true"> | </span>
+            <a href="<?= BASE_URL ?>/app/employee/my_tickets.php">
+                Back to My Tickets
+            </a>
+        <?php elseif ($user['role'] === 'technician'): ?>
+            <span aria-hidden="true"> | </span>
+            <a href="<?= BASE_URL ?>/app/technician/assigned_tickets.php">
+                Back to Assigned Tickets
+            </a>
+        <?php endif; ?>
     </p>
 </div>
 

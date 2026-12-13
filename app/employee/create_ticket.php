@@ -77,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input
             type="text"
             name="title"
-            maxlength="150"
+            maxlength="200"
             required
         >
 

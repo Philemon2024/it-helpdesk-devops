@@ -12,9 +12,9 @@ $pageTitle = $pageTitle ?? APP_NAME;
 
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#212529">
+    <meta name="description" content="IT Helpdesk ticket management system">
 
     <title><?= e($pageTitle) ?> | IT Helpdesk</title>
 
@@ -39,7 +39,10 @@ $pageTitle = $pageTitle ?? APP_NAME;
         <button class="navbar-toggler"
                 type="button"
                 data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar">
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
 
             <span class="navbar-toggler-icon"></span>
 

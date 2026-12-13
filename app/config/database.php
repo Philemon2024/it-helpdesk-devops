@@ -3,12 +3,49 @@
 
 class Database
 {
-    private $host = "sql302.infinityfree.com";
-    private $db_name = "if0_43678765_it_helpdesk_db";
-    private $username = "if0_43678765";
-    private $password = "k2Vj7JNGtgY";
+    private $host;
+    private $db_name;
+    private $username;
+    private $password;
 
     private $database = null;
+
+    public function __construct()
+    {
+        $this->loadEnv();
+
+        $this->host = getenv('DB_HOST') ?: '127.0.0.1';
+        $this->db_name = getenv('DB_NAME') ?: 'it_helpdesk_db';
+        $this->username = getenv('DB_USER') ?: 'root';
+        $this->password = getenv('DB_PASSWORD') ?: '';
+    }
+
+    private function loadEnv(): void
+    {
+        $envFile = dirname(__DIR__, 2) . '/.env';
+
+        if (!is_readable($envFile)) {
+            return;
+        }
+
+        $lines = file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+
+        foreach ($lines as $line) {
+            $line = trim($line);
+
+            if ($line === '' || str_starts_with($line, '#') || !str_contains($line, '=')) {
+                continue;
+            }
+
+            [$name, $value] = array_map('trim', explode('=', $line, 2));
+            $value = trim($value, "\"'");
+
+            if ($name !== '' && getenv($name) === false) {
+                putenv($name . '=' . $value);
+                $_ENV[$name] = $value;
+            }
+        }
+    }
 
     public function connect()
     {

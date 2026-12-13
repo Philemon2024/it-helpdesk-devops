@@ -40,6 +40,7 @@ $tickets = $statement->fetchAll();
         <p>You have not submitted any tickets yet.</p>
     <?php else: ?>
 
+        <div class="table-responsive">
         <table>
             <thead>
                 <tr>
@@ -60,7 +61,11 @@ $tickets = $statement->fetchAll();
                         <td><?= e($ticket['title']) ?></td>
                         <td><?= e($ticket['category_name']) ?></td>
                         <td><?= e(ucfirst($ticket['priority'])) ?></td>
-                        <td><?= e(ucfirst($ticket['status'])) ?></td>
+                        <td>
+                            <span class="status-badge status-<?= e(str_replace('_', '_', $ticket['status'])) ?>">
+                                <?= e(ucfirst(str_replace('_', ' ', $ticket['status']))) ?>
+                            </span>
+                        </td>
                         <td><?= e($ticket['created_at']) ?></td>
                         <td>
     <a href="<?= BASE_URL ?>/app/employee/ticket_details.php?id=<?= e((string)$ticket['id']) ?>">
@@ -71,6 +76,7 @@ $tickets = $statement->fetchAll();
                 <?php endforeach; ?>
             </tbody>
         </table>
+        </div>
 
     <?php endif; ?>
 </div>

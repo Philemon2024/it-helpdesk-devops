@@ -91,6 +91,7 @@ $technicians = db()->query(
         <p>No support tickets have been submitted.</p>
     <?php else: ?>
 
+        <div class="table-responsive">
         <table>
             <thead>
                 <tr>
@@ -119,7 +120,9 @@ $technicians = db()->query(
                         <td><?= e(ucfirst($ticket['priority'])) ?></td>
 
                         <td>
-                            <?= e(ucfirst(str_replace('_', ' ', $ticket['status']))) ?>
+                            <span class="status-badge status-<?= e(str_replace('_', '_', $ticket['status'])) ?>">
+                                <?= e(ucfirst(str_replace('_', ' ', $ticket['status']))) ?>
+                            </span>
                         </td>
 
                         <td>
@@ -162,6 +165,7 @@ $technicians = db()->query(
                 <?php endforeach; ?>
             </tbody>
         </table>
+        </div>
 
     <?php endif; ?>
 
