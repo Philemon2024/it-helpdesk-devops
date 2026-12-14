@@ -1,0 +1,53 @@
+
+services:
+
+  web:
+    build: .
+    container_name: it-helpdesk-web
+
+    ports:
+      - "8080:80"
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    environment:
+      DB_HOST: db
+      DB_NAME: it_helpdesk_db
+      DB_USER: helpdesk_user
+      DB_PASSWORD: helpdesk_dev_password
+      APP_BASE_URL: ""
+
+    volumes:
+      - .:/var/www/html
+
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.0
+    container_name: it-helpdesk-db
+
+    environment:
+      MYSQL_DATABASE: it_helpdesk_db
+      MYSQL_USER: helpdesk_user
+      MYSQL_PASSWORD: helpdesk_dev_password
+      MYSQL_ROOT_PASSWORD: root_dev_password
+
+    ports:
+      - "3307:3306"
+
+    volumes:
+      - database_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 5s
+      retries: 10
+      interval: 5s
+
+    restart: unless-stopped
+
+volumes:
+  database_data:
